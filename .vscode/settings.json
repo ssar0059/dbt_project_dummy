@@ -1,0 +1,23 @@
+{
+    "sql.format.enable": false,
+    "[sql]": {
+        "editor.formatOnSave": false,
+        "editor.formatOnPaste": false,
+        "editor.formatOnType": false
+    },
+    "files.associations": {
+        "*.sql": "jinja-sql"
+    },
+    "sqltools.connections": [
+        {
+            "previewLimit": 50,
+            "server": "localhost",
+            "port": 5432,
+            "driver": "PostgreSQL",
+            "name": "dbt_warehouse",
+            "database": "analytics",
+            "username": "admin",
+            "password": "admin"
+        }
+    ]
+}

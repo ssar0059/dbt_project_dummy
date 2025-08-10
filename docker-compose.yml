@@ -1,0 +1,34 @@
+services:
+  postgres:
+    container_name: postgres
+    image: postgres:latest
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_PASSWORD=admin
+      - POSTGRES_USER=admin
+      - POSTGRES_DB=analytics
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "admin"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - dbt_network
+  dbt:
+    container_name: dbt
+    build: .
+    image: dbt-jaffle-shop
+    volumes:
+      - ./:/usr/src/dbt
+    working_dir: /usr/src/dbt
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - dbt_network
+networks:
+  dbt_network:
+    driver: bridge
